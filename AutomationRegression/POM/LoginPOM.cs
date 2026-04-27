@@ -71,9 +71,17 @@ namespace AutomationRegression.POM
 
         public async Task ClickYesButton()
         {
-            LoggerHelper.LogInfo("Clicking Yes button to stay signed in...");
-            await ClickElementAsync(_yesButton);
-            LoggerHelper.LogInfo("Yes button clicked.");
+            LoggerHelper.LogInfo("Checking for 'Stay signed in?' prompt...");
+            try
+            {
+                await _yesButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
+                await ClickElementAsync(_yesButton);
+                LoggerHelper.LogInfo("Yes button clicked.");
+            }
+            catch (TimeoutException)
+            {
+                LoggerHelper.LogInfo("'Stay signed in?' prompt not displayed — continuing login.");
+            }
         }
 
         public async Task IsEPPAppVisible()
