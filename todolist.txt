@@ -1,0 +1,26 @@
+To do list Automation framework
+
+- Add tests for validating numerical data fields on project form
+    - Postcode
+    - No measure
+    - Number of competitors
+- Add tests to validate project details tab on the projects feature file for lcp project mandatory fields
+    - Project name
+    - MOU framework
+    - Joint venture
+    - Project Primary Technology Type
+    - Sector
+    - Region
+
+- Add tests to create a non LCP project
+    - Validate gates visible for non LCP projects
+
+- Add test for financial approvals
+
+- Add test for thermal co operation
+
+- Add tests to delete all Automation project records after test run
+
+
+Lead to Project automation test
+

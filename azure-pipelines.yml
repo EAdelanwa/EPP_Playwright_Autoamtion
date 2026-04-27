@@ -1,0 +1,218 @@
+# EPP Playwright Automation Pipeline
+# Trigger: scheduled (4x daily) + manual only — no CI trigger
+# Schedules are UTC. UK winter (GMT) = UTC. UK summer (BST) = UTC+1, adjust cron times if needed.
+
+trigger: none
+
+schedules:
+  - cron: "0 7 * * *"
+    displayName: "07:00 UTC"
+    branches:
+      include: [ playwright-automation ]
+    always: true
+
+  - cron: "0 12 * * *"
+    displayName: "12:00 UTC"
+    branches:
+      include: [ playwright-automation ]
+    always: true
+
+  - cron: "0 17 * * *"
+    displayName: "17:00 UTC"
+    branches:
+      include: [ playwright-automation ]
+    always: true
+
+  - cron: "30 23 * * *"
+    displayName: "23:30 UTC"
+    branches:
+      include: [ playwright-automation ]
+    always: true
+
+variables:
+  - group: EPP-Automation-Secrets
+  - name: buildConfiguration
+    value: Release
+  - name: dotnetVersion
+    value: "8.0.x"
+  - name: credentialsPath
+    value: "$(Build.SourcesDirectory)/AutomationRegression/POM/credentials.json"
+  - name: testSettingsPath
+    value: "$(Build.SourcesDirectory)/AutomationRegression/test.runsettings"
+  - name: playwrightScript
+    value: "$(Build.SourcesDirectory)/AutomationRegression/bin/$(buildConfiguration)/net8.0/playwright.ps1"
+
+# ─────────────────────────────────────────────────────────────────
+# STAGE 1 — TEST ENVIRONMENT
+# ─────────────────────────────────────────────────────────────────
+stages:
+  - stage: TestEnvironment
+    displayName: "Test Environment"
+    jobs:
+      - job: RunTests
+        displayName: "EPP Automation — Test"
+        pool:
+          vmImage: windows-latest
+        timeoutInMinutes: 90
+        variables:
+          PLAYWRIGHT_HEADLESS: "true"
+        steps:
+          - task: UseDotNet@2
+            displayName: "Install .NET 8"
+            inputs:
+              packageType: sdk
+              version: $(dotnetVersion)
+
+          - task: DotNetCoreCLI@2
+            displayName: "Restore packages"
+            inputs:
+              command: restore
+              projects: "**/AutomationRegression.csproj"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Build solution"
+            inputs:
+              command: build
+              projects: "**/AutomationRegression.csproj"
+              arguments: "--configuration $(buildConfiguration) --no-restore"
+
+          - pwsh: |
+              & "$(playwrightScript)" install chromium
+            displayName: "Install Playwright Chromium"
+
+          - task: PowerShell@2
+            displayName: "Write credentials.json — Test"
+            env:
+              EPP_EMAIL: $(EPP_EMAIL)
+              EPP_PASSWORD: $(EPP_PASSWORD)
+            inputs:
+              targetType: inline
+              script: |
+                $creds = [ordered]@{
+                  email             = $env:EPP_EMAIL
+                  password          = $env:EPP_PASSWORD
+                  targetEnvironment = "test"
+                  environments      = [ordered]@{
+                    uat  = "https://ssedistributedenergyuat.crm11.dynamics.com/main.aspx?appid=81dbb021-4259-437e-b311-208b59ef5102&pagetype=entitylist&etn=deit_project&viewid=9e3bce15-07f2-41b8-a53a-82c089a9c2bd&viewType=1039"
+                    test = "https://deprojectstest.crm11.dynamics.com/main.aspx?appid=f39f334b-3f02-ef11-9f8a-000d3a86beab&pagetype=entitylist&etn=deit_project&viewid=9e3bce15-07f2-41b8-a53a-82c089a9c2bd&viewType=1039"
+                  }
+                }
+                $creds | ConvertTo-Json -Depth 3 | Set-Content "$(credentialsPath)"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Run tests — Test"
+            env:
+              PLAYWRIGHT_HEADLESS: $(PLAYWRIGHT_HEADLESS)
+            inputs:
+              command: test
+              projects: "**/AutomationRegression.csproj"
+              arguments: >
+                --configuration $(buildConfiguration)
+                --no-build
+                --settings "$(testSettingsPath)"
+                --logger trx
+                --results-directory "$(Build.ArtifactStagingDirectory)/TestResults/Test"
+            continueOnError: true
+
+          - task: PublishTestResults@2
+            displayName: "Publish results — Test"
+            condition: always()
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: "$(Build.ArtifactStagingDirectory)/TestResults/Test/**/*.trx"
+              testRunTitle: "EPP Automation — Test"
+
+          - task: PublishBuildArtifacts@1
+            displayName: "Publish HTML report — Test"
+            condition: always()
+            inputs:
+              PathtoPublish: "$(Build.SourcesDirectory)/AutomationRegression/TestResults"
+              ArtifactName: "TestReport-Test"
+
+  # ─────────────────────────────────────────────────────────────────
+  # STAGE 2 — UAT ENVIRONMENT (always runs after Test)
+  # ─────────────────────────────────────────────────────────────────
+  - stage: UATEnvironment
+    displayName: "UAT Environment"
+    dependsOn: TestEnvironment
+    condition: always()
+    jobs:
+      - job: RunTests
+        displayName: "EPP Automation — UAT"
+        pool:
+          vmImage: windows-latest
+        timeoutInMinutes: 90
+        variables:
+          PLAYWRIGHT_HEADLESS: "true"
+        steps:
+          - task: UseDotNet@2
+            displayName: "Install .NET 8"
+            inputs:
+              packageType: sdk
+              version: $(dotnetVersion)
+
+          - task: DotNetCoreCLI@2
+            displayName: "Restore packages"
+            inputs:
+              command: restore
+              projects: "**/AutomationRegression.csproj"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Build solution"
+            inputs:
+              command: build
+              projects: "**/AutomationRegression.csproj"
+              arguments: "--configuration $(buildConfiguration) --no-restore"
+
+          - pwsh: |
+              & "$(playwrightScript)" install chromium
+            displayName: "Install Playwright Chromium"
+
+          - task: PowerShell@2
+            displayName: "Write credentials.json — UAT"
+            env:
+              EPP_EMAIL: $(EPP_EMAIL)
+              EPP_PASSWORD: $(EPP_PASSWORD)
+            inputs:
+              targetType: inline
+              script: |
+                $creds = [ordered]@{
+                  email             = $env:EPP_EMAIL
+                  password          = $env:EPP_PASSWORD
+                  targetEnvironment = "uat"
+                  environments      = [ordered]@{
+                    uat  = "https://ssedistributedenergyuat.crm11.dynamics.com/main.aspx?appid=81dbb021-4259-437e-b311-208b59ef5102&pagetype=entitylist&etn=deit_project&viewid=9e3bce15-07f2-41b8-a53a-82c089a9c2bd&viewType=1039"
+                    test = "https://deprojectstest.crm11.dynamics.com/main.aspx?appid=f39f334b-3f02-ef11-9f8a-000d3a86beab&pagetype=entitylist&etn=deit_project&viewid=9e3bce15-07f2-41b8-a53a-82c089a9c2bd&viewType=1039"
+                  }
+                }
+                $creds | ConvertTo-Json -Depth 3 | Set-Content "$(credentialsPath)"
+
+          - task: DotNetCoreCLI@2
+            displayName: "Run tests — UAT"
+            env:
+              PLAYWRIGHT_HEADLESS: $(PLAYWRIGHT_HEADLESS)
+            inputs:
+              command: test
+              projects: "**/AutomationRegression.csproj"
+              arguments: >
+                --configuration $(buildConfiguration)
+                --no-build
+                --settings "$(testSettingsPath)"
+                --logger trx
+                --results-directory "$(Build.ArtifactStagingDirectory)/TestResults/UAT"
+            continueOnError: true
+
+          - task: PublishTestResults@2
+            displayName: "Publish results — UAT"
+            condition: always()
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: "$(Build.ArtifactStagingDirectory)/TestResults/UAT/**/*.trx"
+              testRunTitle: "EPP Automation — UAT"
+
+          - task: PublishBuildArtifacts@1
+            displayName: "Publish HTML report — UAT"
+            condition: always()
+            inputs:
+              PathtoPublish: "$(Build.SourcesDirectory)/AutomationRegression/TestResults"
+              ArtifactName: "TestReport-UAT"

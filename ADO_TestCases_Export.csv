@@ -1,0 +1,147 @@
+Title,Step Action,Step Expected
+ART - TC1 - Login - Login Successfully,Open the browser and navigate to the EPP application URL (https://ssedistributedenergyuat.crm11.dynamics.com),The Microsoft login page is displayed
+,Enter the valid automation email address (ent-powerapps-playwright@sse.com) and click Next,The password entry screen is displayed
+,Enter the valid password and click Sign In,Authentication is processed
+,Click Yes when prompted to stay signed in,The EPP application home page loads
+,Verify the EPP home page is fully loaded with the main navigation sitemap visible,User is logged in and the navigation sitemap is visible on the left side
+ART - TC2 - Accounts - Validate Mandatory Fields on Create Account Form,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Accounts in the left navigation sitemap,The Active Accounts list view is displayed
+,Click the New button in the command ribbon to open a new Account form,A blank new Account form is displayed with mandatory fields highlighted
+,Click the Save button in the command ribbon without populating any data,The system attempts to validate the form
+,Verify that error messages are displayed for all mandatory fields,Validation error messages are visible for all mandatory fields on the Account form
+ART - TC3 - Accounts - Successfully Save an Account,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Accounts list view and click the New button in the ribbon,A blank new Account form is displayed
+,Populate the Account Name field with a valid test name,The Account Name field is populated and verified
+,Populate all remaining mandatory fields with valid data,All mandatory fields are filled with valid test data
+,Click the Save button in the command ribbon,The record is saved
+,Click Save and Close,The Account form closes and the user is returned to the Active Accounts list view
+,Verify the newly saved account appears in the Active Accounts list,The saved account record is visible in the list view
+ART - TC4 - Campaign - Validate Mandatory Fields on Create Campaign Form,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Campaigns in the left navigation sitemap,The Active Campaigns list view is displayed
+,Click the New button in the command ribbon to open a new Campaign form,A blank new Campaign form is displayed with mandatory fields highlighted
+,Click the Save button in the command ribbon without populating any data,The system attempts to validate the form
+,Verify that error messages are displayed for all mandatory fields,Validation error messages are visible for all mandatory fields on the Campaign form
+ART - TC5 - Campaign - Successfully Save a Campaign,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Campaigns list view and click the New button in the ribbon,A blank new Campaign form is displayed
+,Populate the Campaign Name field with a valid test name,The Campaign Name field is populated and verified
+,Populate all remaining mandatory fields with valid data,All mandatory fields are filled with valid test data
+,Click the Save button in the command ribbon,The record is saved
+,Click Save and Close,The Campaign form closes and the user is returned to the Active Campaigns list view
+,Verify the newly saved campaign appears in the Active Campaigns list,The saved campaign record is visible in the list view
+ART - TC6 - Contacts - Validate Mandatory Fields on Create Contact Form,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Contacts in the left navigation sitemap,The Active Contacts list view is displayed
+,Click the New button in the command ribbon to open a new Contact form,A blank new Contact form is displayed with mandatory fields highlighted
+,Click the Save button in the command ribbon without populating any data,The system attempts to validate the form
+,Verify that error messages are displayed for all mandatory fields including Last Name,Validation error messages are visible for all mandatory fields on the Contact form
+ART - TC7 - Contacts - Successfully Save a Contact,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Contacts list view and click the New button in the ribbon,A blank new Contact form is displayed
+,Populate the First Name field with a valid test first name,The First Name field is populated and verified
+,Navigate to the Last Name field and populate it with a valid test surname,The Last Name field is populated and verified
+,Populate all remaining mandatory fields with valid data,All mandatory fields are filled with valid test data
+,Click the Save button in the command ribbon,The record is saved
+,Click Save and Close,The Contact form closes and the user is returned to the Active Contacts list view
+,Verify the newly saved contact appears in the Active Contacts list,The saved contact record is visible in the list view
+ART - TC8 - Lead - Validate Mandatory Fields on Create Lead Form,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Leads in the left navigation sitemap,The Active Leads list view is displayed
+,Click the New button in the command ribbon to open a new Lead form,A blank new Lead form is displayed with mandatory fields highlighted
+,Click the Save button in the command ribbon without populating any data,The system attempts to validate the form
+,Verify that error messages are displayed for all mandatory fields,Validation error messages are visible for all mandatory fields on the Lead form
+ART - TC9 - Lead - Successfully Save a Lead,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Leads list view and click the New button in the ribbon,A blank new Lead form is displayed
+,Populate the Lead Name field with a valid test name,The Lead Name field is populated and verified
+,Select a valid option from the Sector (ICP) dropdown,The Sector dropdown selection is applied and verified
+,Select a valid option from the Region dropdown,The Region dropdown selection is applied and verified
+,Populate all remaining mandatory fields with valid data,All mandatory fields are filled with valid test data
+,Click the Save button in the command ribbon,The record is saved
+,Click Save and Close,The Lead form closes and the user is returned to the Active Leads list view
+,Verify the newly saved lead appears in the Active Leads list,The saved lead record is visible in the list view
+ART - TC10 - Portfolio - Validate Mandatory Fields on Create Portfolio Form,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Portfolios in the left navigation sitemap,The Active Portfolios list view is displayed
+,Click the New button in the command ribbon to open a new Portfolio form,A blank new Portfolio form is displayed with mandatory fields highlighted
+,Click the Save button in the command ribbon without populating any data,The system attempts to validate the form
+,Verify that error messages are displayed for all mandatory fields,Validation error messages are visible for all mandatory fields on the Portfolio form
+ART - TC11 - Portfolio - Successfully Save a Portfolio,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Portfolios list view and click the New button in the ribbon,A blank new Portfolio form is displayed
+,Populate the Portfolio Name field with a valid test name,The Portfolio Name field is populated and verified
+,Populate all remaining mandatory fields with valid data,All mandatory fields are filled with valid test data
+,Click the Save button in the command ribbon,The record is saved
+,Click Save and Close,The Portfolio form closes and the user is returned to the Active Portfolios list view
+,Verify the newly saved portfolio appears in the Active Portfolios list,The saved portfolio record is visible in the list view
+ART - TC12 - Navigation - Validate Sitemap Navigation Items Are Visible After Login,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed with the navigation sitemap visible
+,Expand the Reports group in the left navigation sitemap by clicking the Reports toggle,The Reports group expands and its child navigation items are visible
+,Expand the PMO group in the left navigation sitemap by clicking the PMO toggle,The PMO group expands and its child navigation items are visible
+,Verify the Insights text is visible in the navigation pane,The Insights item is visible
+,Verify the Projects navigation item is visible,The Projects item is visible
+,Verify the Leads navigation item is visible,The Leads item is visible
+,Verify the Accounts navigation item is visible,The Accounts item is visible
+,Verify the Contacts navigation item is visible,The Contacts item is visible
+,Verify the Portfolios navigation item is visible,The Portfolios item is visible
+,Verify the Campaigns navigation item is visible,The Campaigns item is visible
+,Verify the Actions navigation item is visible,The Actions item is visible
+,Verify the Reports group label is visible,The Reports group is visible
+,Verify the IDS Reports child item under Reports is visible,The IDS Reports item is visible
+,Verify the Project Directors Report child item under Reports is visible,The Project Directors Report item is visible
+,Verify the PMO group label is visible,The PMO group is visible
+,Verify the Gate Deliverables child item under PMO is visible,The Gate Deliverables item is visible
+,Verify the New Gate Deliverable child item under PMO is visible,The New Gate Deliverable item is visible
+,Verify the Project Deliverables child item under PMO is visible,The Project Deliverables item is visible
+,Verify the Deliverables child item under PMO is visible,The Deliverables item is visible
+,Verify the User Dashboards child item under PMO is visible,The User Dashboards item is visible
+ART - TC13 - Projects - Validate Active Projects View Column Headers Are Visible,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Click Projects in the left navigation sitemap,The Active Projects list view is displayed
+,Verify the Project Reference Number column header is visible,The Project Reference Number column header button is visible
+,Verify the Project Name column header is visible,The Project Name column header button is visible
+,Verify the Sector column header is visible,The Sector column header button is visible
+,Verify the Next Gate column header is visible,The Next Gate column header button is visible
+,Verify the Estimated Next Gate Date column header is visible,The Estimated Next Gate Date column header button is visible
+,Verify the Project Governance column header is visible,The Project Governance column header button is visible
+ART - TC14 - Projects - Successfully Save a Project with LCP Governance Type,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Active Projects list view and click the New button in the command ribbon,A blank new Project form is displayed
+,Enter the project name Automation LCP project in the Project Name field and verify it is saved,The Project Name field contains Automation LCP project
+,Select LCP from the Project Governance Type dropdown and verify the selection,The Project Governance Type field displays LCP
+,Select IDNO from the Project Primary Technology dropdown and verify the selection,The Project Primary Technology field displays IDNO
+,Select Low from the Project Complexity dropdown and verify the selection,The Project Complexity field displays Low
+,Select Heat from the Sector dropdown and verify the selection,The Sector field displays Heat
+,Select UK Wide from the Region dropdown and verify the selection,The Region field displays UK Wide
+,Scroll to the bottom of the form to load the lower sections and wait for the Number of Competitors field to appear,The Number of Competitors field is visible in the form
+,Enter 0 in the Number of Competitors field and verify the value is saved,The Number of Competitors field contains 0
+,Click the Save button in the command ribbon,The project record is saved
+,Click Save and Close to close the project form,The project form closes and the user is returned to the Active Projects list view
+ART - TC15 - Projects - Open and Verify an Existing LCP Project Record,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Active Projects list view,The Active Projects list view is displayed
+,Click the search filter and enter automation lcp in the search box then press Enter,The search filter is applied
+,Verify the Automation LCP project link appears in the search results,The Automation LCP project record is visible in the filtered list
+,Click the Automation LCP project link to open the record,The project record form is displayed
+,Verify the form header displays Automation LCP project,The form header title shows Automation LCP project
+,Verify the Project Governance Type field displays LCP,The Project Governance Type field contains LCP
+ART - TC16 - Projects - Add a New Risk to an Existing LCP Project,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Active Projects list view and search for automation lcp then press Enter,The Automation LCP project appears in the filtered list
+,Verify the Automation LCP project appears in the search results,The Automation LCP project record is visible in the list
+,Click the Automation LCP project link to open the record,The project record form is displayed
+,Click the Project Management tab on the project form,The Project Management tab is active and the Risks and Issues subgrids are visible
+,Click the New Project Risk button in the risks subgrid toolbar,The New Project Risk quick-create panel opens
+,Enter Test Risk in the Risk Title field and verify the value is saved,The Risk Title field contains Test Risk
+,Click the Risk Owner lookup field and enter ebenezer to search for the owner,The search results appear showing matching users
+,Click the Ebenezer Adelanwa suggestion from the search results,The Risk Owner field is populated with Ebenezer Adelanwa
+,Click Save and Close in the quick-create panel,The risk quick-create panel closes
+,Verify the Project Management tab is still displayed and the New Risk button is visible,The risk has been saved and the project form is in the expected state
+ART - TC17 - Projects - Add a New Issue to an Existing LCP Project,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Active Projects list view and search for automation lcp then press Enter,The Automation LCP project appears in the filtered list
+,Verify the Automation LCP project appears in the search results,The Automation LCP project record is visible in the list
+,Click the Automation LCP project link to open the record,The project record form is displayed
+,Click the Project Management tab on the project form,The Project Management tab is active and the Issues subgrid toolbar is visible
+,Click the New Project Issue button in the issues subgrid toolbar,The New Project Issue quick-create panel opens
+,Click the Issue Owner lookup field and enter ebenezer to search for the owner,The search results appear showing matching users
+,Click the first matching suggestion from the Issue Owner lookup results,The Issue Owner field is populated with the selected user
+,Click Save and Close in the quick-create panel,The issue quick-create panel closes
+,Verify the Project Management tab is still displayed and the New Issue button is visible,The issue has been saved and the project form is in the expected state
+ART - TC18 - Projects - Add a New Stakeholder to an Existing LCP Project,Navigate to the EPP app and login with valid credentials,User is authenticated and the EPP home page is displayed
+,Navigate to the Active Projects list view and search for automation lcp then press Enter,The Automation LCP project appears in the filtered list
+,Verify the Automation LCP project appears in the search results,The Automation LCP project record is visible in the list
+,Click the Automation LCP project link to open the record,The project record form is displayed
+,Click the Project Management tab on the project form,The Project Management tab is active and the Stakeholders subgrid toolbar is visible
+,Click the Add New Project Stakeholder button in the stakeholders subgrid toolbar,The New Project Stakeholder quick-create panel opens
+,Populate the Contact lookup field with a valid contact record,The Contact field is populated with the selected contact
+,Select the appropriate Stakeholder Role from the Role dropdown,The Role field is populated with the selected role
+,Click Save and Close in the quick-create panel,The stakeholder quick-create panel closes
+,Verify the Stakeholders subgrid is visible and contains at least one record,The stakeholder has been saved and appears in the Stakeholders subgrid

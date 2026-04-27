@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+	<RunConfiguration>
+		<ResultsDirectory>$(SolutionDir)\TestResults</ResultsDirectory>
+		<!-- Dynamics-specific timeout -->
+		<TestSessionTimeout>1200000</TestSessionTimeout>
+		<!-- 20 mins -->
+	</RunConfiguration>
+	<LoggerRunSettings>
+		<Loggers>
+			<Logger friendlyName="trx" />
+		</Loggers>
+	</LoggerRunSettings>
+</RunSettings>
