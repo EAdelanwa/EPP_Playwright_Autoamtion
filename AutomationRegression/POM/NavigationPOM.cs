@@ -10,8 +10,12 @@ namespace AutomationRegression.POM
 {
     public class NavigationPOM : BasePageObjects
     {
+        // Sitemap container
+        private readonly ILocator _mainMenuContainer;
+
         // Top-Level Sitemap Items
-        private readonly ILocator _insightsText;
+        private readonly ILocator _priorityDashboardItem;
+        private readonly ILocator _personalDashboardItem;
         private readonly ILocator _projectsNavItem;
         private readonly ILocator _leadsNavItem;
         private readonly ILocator _accountsNavItem;
@@ -37,10 +41,17 @@ namespace AutomationRegression.POM
         private readonly ILocator _deliverablesNavItem;
         private readonly ILocator _userDashboardsNavItem;
 
+        // Configuration Group
+        private readonly ILocator _configurationGroup;
+
         public NavigationPOM(IPage page) : base(page)
         {
+            // CSS ID selector breaks on the space — attribute selector handles it correctly
+            _mainMenuContainer            = page.Locator("[id='sitemap-entity-Main Menu']");
+
             // Top-level sitemap items
-            _insightsText                 = page.GetByText("Insights");
+            _priorityDashboardItem        = page.GetByText("Priority Dashboard");
+            _personalDashboardItem        = page.GetByText("Personal Dashboard");
             _projectsNavItem              = page.GetByLabel("Projects", new() { Exact = true });
             _leadsNavItem                 = page.GetByLabel("Leads");
             _accountsNavItem              = page.GetByLabel("Accounts");
@@ -63,6 +74,9 @@ namespace AutomationRegression.POM
             _projectDeliverablesNavItem   = page.GetByLabel("Project Deliverables");
             _deliverablesNavItem          = page.GetByLabel("Deliverables", new() { Exact = true });
             _userDashboardsNavItem        = page.GetByLabel("User Dashboards");
+
+            // Configuration group
+            _configurationGroup           = page.GetByLabel("Configuration");
         }
 
         // ── Navigation group expansion ────────────────────────────────────────
@@ -83,10 +97,12 @@ namespace AutomationRegression.POM
 
             var failures = new List<string>();
 
-            // Top-level items
-            if (!await IsElementVisibleAsync(_insightsText))
-                failures.Add("Insights not visible");
+            // Sitemap container — confirms the nav panel is rendered before checking children
+            await CheckNavItemText(_mainMenuContainer,            "Main Menu",                 "Main Menu (container)",     failures);
 
+            // Top-level items
+            await CheckNavItemText(_priorityDashboardItem,        "Priority Dashboard",        "Priority Dashboard",        failures);
+            await CheckNavItemText(_personalDashboardItem,        "Personal Dashboard",        "Personal Dashboard",        failures);
             await CheckNavItemText(_projectsNavItem,              "Projects",                  "Projects",                  failures);
             await CheckNavItemText(_leadsNavItem,                 "Leads",                     "Leads",                     failures);
             await CheckNavItemText(_accountsNavItem,              "Accounts",                  "Accounts",                  failures);
@@ -107,6 +123,9 @@ namespace AutomationRegression.POM
             await CheckNavItemText(_projectDeliverablesNavItem,   "Project Deliverables",      "Project Deliverables",      failures);
             await CheckNavItemText(_deliverablesNavItem,          "Deliverables",              "Deliverables",              failures);
             await CheckNavItemText(_userDashboardsNavItem,        "User Dashboards",           "User Dashboards",           failures);
+
+            // Configuration group
+            await CheckNavItemText(_configurationGroup,           "Configuration",             "Configuration (group)",     failures);
 
             if (failures.Any())
             {

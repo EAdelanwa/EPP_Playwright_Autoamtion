@@ -94,14 +94,14 @@ namespace AutomationRegression.Features
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate Mandatory fields - Create lead")]
-        [NUnit.Framework.CategoryAttribute("CreateLead-ValidateMandatoryFields")]
-        public async System.Threading.Tasks.Task ValidateMandatoryFields_CreateLead()
+        [NUnit.Framework.DescriptionAttribute("Create and promote a lead to an LCP project")]
+        [NUnit.Framework.CategoryAttribute("CreateLead-LCPProject")]
+        public async System.Threading.Tasks.Task CreateAndPromoteALeadToAnLCPProject()
         {
             string[] tagsOfScenario = new string[] {
-                    "CreateLead-ValidateMandatoryFields"};
+                    "CreateLead-LCPProject"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate Mandatory fields - Create lead", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Create and promote a lead to an LCP project", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 8
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -116,224 +116,19 @@ this.ScenarioInitialize(scenarioInfo);
 await this.FeatureBackgroundAsync();
 #line hidden
 #line 9
-    await testRunner.GivenAsync("I Navigate to the active lead view", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 10
-    await testRunner.AndAsync("I select the new button to create a new Lead", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.WhenAsync("I populate the LCP lead details and save", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 11
-    await testRunner.WhenAsync("I select the save button without entering any data", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.AndAsync("I promote the lead and provide number of competitors", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 12
-    await testRunner.ThenAsync("I should see validation messages for all mandatory fields", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.AndAsync("I set the project governance type to LCP and save", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Successfully save a lead")]
-        [NUnit.Framework.CategoryAttribute("CreateLead-SuccessfullySave")]
-        public async System.Threading.Tasks.Task SuccessfullySaveALead()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "CreateLead-SuccessfullySave"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully save a lead", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 15
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 16
-    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 17
-    await testRunner.WhenAsync("I populate all mandatory fields with valid data", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
-#line hidden
-#line 18
-    await testRunner.AndAsync("I select the save button", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 19
-    await testRunner.ThenAsync("The lead should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate MVA Likelihood to Convert and Status fields are present on the lead form")]
-        [NUnit.Framework.CategoryAttribute("CreateLead-ValidateAdditionalFields")]
-        public async System.Threading.Tasks.Task ValidateMVALikelihoodToConvertAndStatusFieldsArePresentOnTheLeadForm()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "CreateLead-ValidateAdditionalFields"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate MVA Likelihood to Convert and Status fields are present on the lead form", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 22
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 23
-    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 24
-    await testRunner.ThenAsync("I should see the MVA Likelihood to Convert and Status fields on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate lost status confirmation dialog is displayed")]
-        [NUnit.Framework.CategoryAttribute("CreateLead-LostStatus-ValidateConfirmationDialog")]
-        public async System.Threading.Tasks.Task ValidateLostStatusConfirmationDialogIsDisplayed()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "CreateLead-LostStatus-ValidateConfirmationDialog"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate lost status confirmation dialog is displayed", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 27
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 28
-    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 29
-    await testRunner.WhenAsync("I select Lost as the lead status", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
-#line hidden
-#line 30
-    await testRunner.ThenAsync("I should see a lost status confirmation dialog", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate a lead with Lost status cannot be promoted to a project")]
-        [NUnit.Framework.CategoryAttribute("PromoteLead-LostStatus-ValidateCannotPromote")]
-        public async System.Threading.Tasks.Task ValidateALeadWithLostStatusCannotBePromotedToAProject()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "PromoteLead-LostStatus-ValidateCannotPromote"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate a lead with Lost status cannot be promoted to a project", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 33
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 34
-    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 35
-    await testRunner.WhenAsync("I fill in the lead name for the promotion test", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
-#line hidden
-#line 36
-    await testRunner.AndAsync("I select Heat as the lead sector", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 37
-    await testRunner.AndAsync("I select UK Wide as the lead region", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 38
-    await testRunner.AndAsync("I select Lost as the lead status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 39
-    await testRunner.AndAsync("I confirm the lost status dialog", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 40
-    await testRunner.AndAsync("I save the lead for promotion", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 41
-    await testRunner.AndAsync("I promote the lead to a project", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 42
-    await testRunner.ThenAsync("I should see that the lead cannot be promoted due to lost status", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate a lead with an active status can be promoted to a project")]
-        [NUnit.Framework.CategoryAttribute("PromoteLead-ActiveStatus-ValidateCanPromote")]
-        public async System.Threading.Tasks.Task ValidateALeadWithAnActiveStatusCanBePromotedToAProject()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "PromoteLead-ActiveStatus-ValidateCanPromote"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate a lead with an active status can be promoted to a project", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 45
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 46
-    await testRunner.GivenAsync("I am on the lead form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 47
-    await testRunner.WhenAsync("I fill in the lead name for the promotion test", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
-#line hidden
-#line 48
-    await testRunner.AndAsync("I select Heat as the lead sector", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 49
-    await testRunner.AndAsync("I select UK Wide as the lead region", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 50
-    await testRunner.AndAsync("I select New as the lead status", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 51
-    await testRunner.AndAsync("I save the lead for promotion", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 52
-    await testRunner.AndAsync("I promote the lead to a project", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 53
-    await testRunner.ThenAsync("I should see the lead was promoted to a project successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line 13
+    await testRunner.ThenAsync("The LCP project should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

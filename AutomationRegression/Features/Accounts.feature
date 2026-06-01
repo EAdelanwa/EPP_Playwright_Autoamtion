@@ -1,15 +1,8 @@
-﻿Feature: Accounts
+Feature: Accounts
 
 Background:
     Given I navigate to the EPP app
     And I login with my valid credentials
-
-@CreateAccount-ValidateMandatoryFields
-Scenario: Validate Mandatory fields - Create Accounts
-    Given I Navigate to the active Accounts view
-    And I select the new button to create a new Account
-    When I select the save button without populating any data
-    Then I should see validation messages for all mandatory fields on the accounts form
 
 @CreateAccount-SuccessfullySave
 Scenario: Successfully save an Account

@@ -45,9 +45,10 @@ namespace AutomationRegression.StepDefinitions
                 await _loginPOM.ClickNextButton();
                 await _loginPOM.EnterPassword(_credentials.Password);
                 await _loginPOM.ClickSignInButton();
-                await Task.Delay(15000);
                 await _loginPOM.ClickYesButton();
-                await Task.Delay(15000);
+                await _loginPOM.ClickEPPAppTileAsync();
+                await _loginPOM.DismissSensitivityLabelAsync();
+                await _loginPOM.SetBrowserZoomAsync();
                 LoggerHelper.LogPass("STEP COMPLETED: Successfully logged in");
             }
             catch (Exception ex)

@@ -4,10 +4,13 @@ Background:
     Given I navigate to the EPP app
     And I login with my valid credentials
 
-@NavigateProject-ExistingRecord
-Scenario: Navigate to the project record
-    Given I navigate to the active Projects view
-    When I search for and open the existing project record
-    And I populate the required fields on the project record
-    And I select the save button on the project form
-    Then The project should be saved successfully
+@ValidateProject-LCPFields
+Scenario: Validate required fields on the LCP project record
+    Given I navigate to the LCP project record
+    Then The LCP project required fields should be present
+
+@AddFinancialApproval-LCPProject
+Scenario: Add a financial approval record to the LCP project
+    Given I navigate to the LCP project record
+    When I add a financial approval record
+    Then The financial approval should be saved successfully

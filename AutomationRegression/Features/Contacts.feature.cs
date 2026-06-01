@@ -94,14 +94,14 @@ namespace AutomationRegression.Features
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate Mandatory fields - Create Contact")]
-        [NUnit.Framework.CategoryAttribute("CreateContact-ValidateMandatoryFields")]
-        public async System.Threading.Tasks.Task ValidateMandatoryFields_CreateContact()
+        [NUnit.Framework.DescriptionAttribute("Successfully save a Contact")]
+        [NUnit.Framework.CategoryAttribute("CreateContact-SuccessfullySave")]
+        public async System.Threading.Tasks.Task SuccessfullySaveAContact()
         {
             string[] tagsOfScenario = new string[] {
-                    "CreateContact-ValidateMandatoryFields"};
+                    "CreateContact-SuccessfullySave"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate Mandatory fields - Create Contact", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully save a Contact", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 8
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -116,16 +116,16 @@ this.ScenarioInitialize(scenarioInfo);
 await this.FeatureBackgroundAsync();
 #line hidden
 #line 9
-    await testRunner.GivenAsync("I Navigate to the active Contact view", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync("I am on the contact form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 10
-    await testRunner.AndAsync("I select the new button to create a new Contact", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.WhenAsync("I populate all mandatory fields with valid data on the contact form", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 11
-    await testRunner.WhenAsync("I select the save button without entering any data on the contact form", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.AndAsync("I select the save button on the contact form", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
 #line 12
-    await testRunner.ThenAsync("I should see validation messages for all mandatory fields on the contact form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync("The Contact should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

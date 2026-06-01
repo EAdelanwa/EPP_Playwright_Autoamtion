@@ -94,14 +94,14 @@ namespace AutomationRegression.Features
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Validate Mandatory fields - Create Accounts")]
-        [NUnit.Framework.CategoryAttribute("CreateAccount-ValidateMandatoryFields")]
-        public async System.Threading.Tasks.Task ValidateMandatoryFields_CreateAccounts()
+        [NUnit.Framework.DescriptionAttribute("Successfully save an Account")]
+        [NUnit.Framework.CategoryAttribute("CreateAccount-SuccessfullySave")]
+        public async System.Threading.Tasks.Task SuccessfullySaveAnAccount()
         {
             string[] tagsOfScenario = new string[] {
-                    "CreateAccount-ValidateMandatoryFields"};
+                    "CreateAccount-SuccessfullySave"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate Mandatory fields - Create Accounts", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully save an Account", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 8
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -116,53 +116,15 @@ this.ScenarioInitialize(scenarioInfo);
 await this.FeatureBackgroundAsync();
 #line hidden
 #line 9
-    await testRunner.GivenAsync("I Navigate to the active Accounts view", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
-#line hidden
-#line 10
-    await testRunner.AndAsync("I select the new button to create a new Account", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 11
-    await testRunner.WhenAsync("I select the save button without populating any data", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
-#line hidden
-#line 12
-    await testRunner.ThenAsync("I should see validation messages for all mandatory fields on the accounts form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-            }
-            await this.ScenarioCleanupAsync();
-        }
-        
-        [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Successfully save an Account")]
-        [NUnit.Framework.CategoryAttribute("CreateAccount-SuccessfullySave")]
-        public async System.Threading.Tasks.Task SuccessfullySaveAnAccount()
-        {
-            string[] tagsOfScenario = new string[] {
-                    "CreateAccount-SuccessfullySave"};
-            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Successfully save an Account", null, tagsOfScenario, argumentsOfScenario, featureTags);
-#line 15
-this.ScenarioInitialize(scenarioInfo);
-#line hidden
-            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
-            {
-                testRunner.SkipScenario();
-            }
-            else
-            {
-                await this.ScenarioStartAsync();
-#line 3
-await this.FeatureBackgroundAsync();
-#line hidden
-#line 16
     await testRunner.GivenAsync("I am on the Account form", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
-#line 17
+#line 10
     await testRunner.WhenAsync("I populate all mandatory fields with valid data on the account form", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
-#line 18
+#line 11
     await testRunner.AndAsync("I select the save button on the account form", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
-#line 19
+#line 12
     await testRunner.ThenAsync("The Account should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }

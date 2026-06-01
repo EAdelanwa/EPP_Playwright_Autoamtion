@@ -11,6 +11,9 @@ namespace AutomationRegression
         [JsonPropertyName("password")]
         public string Password { get; set; } = string.Empty;
 
+        [JsonPropertyName("headless")]
+        public bool Headless { get; set; } = false;
+
         [JsonPropertyName("targetEnvironment")]
         public string TargetEnvironment { get; set; } = string.Empty;
 

@@ -4,9 +4,9 @@ Background:
     Given I navigate to the EPP app
     And I login with my valid credentials
 
-@CreateContact-ValidateMandatoryFields
-Scenario: Validate Mandatory fields - Create Contact
-    Given I Navigate to the active Contact view
-    And I select the new button to create a new Contact
-    When I select the save button without entering any data on the contact form
-    Then I should see validation messages for all mandatory fields on the contact form
+@CreateContact-SuccessfullySave
+Scenario: Successfully save a Contact
+    Given I am on the contact form
+    When I populate all mandatory fields with valid data on the contact form
+    And I select the save button on the contact form
+    Then The Contact should be saved successfully

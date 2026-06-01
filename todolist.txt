@@ -1,4 +1,53 @@
 To do list Automation framework
+Navigate to EPP app
+    - Validate site Map
+
+Create account
+    - Create contact
+
+Create lead - LCP
+    - Validate data fields
+    - Add account and contact
+    - Promote lead to project
+
+Navigate to Project - LCP
+    - Validate project detail form
+        - Validate mandatory fields
+            - Project complexity
+            - Project Primary Technology Type
+            - MOU framework
+            - Region
+            - Number of competitors
+                - Validate that it is 0
+        - Validate Standard fields
+            - Joint venture TOGGLE
+            - Thermal cooperation TOGGLE
+            - Estimated gate dates
+        - Add account
+    
+    - PMO Tab
+        - Add financial approvals
+            - Validate form mandatory fields
+                - Meeting type
+                - Date of Meeting
+                - Gate number
+                - Approver
+                - Analyst
+
+        - Add Meeting
+            - Validate meeting form mandatory fields
+                - Meeting type
+                - Gate
+                - Date
+                - Outcome
+                - Approver
+            
+
+
+
+    
+
+
 
 - Add tests for validating numerical data fields on project form
     - Postcode

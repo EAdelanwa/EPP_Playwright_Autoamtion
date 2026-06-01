@@ -102,6 +102,14 @@ namespace AutomationRegression.POM
         }
 
 
+        // ── Lookup result locator pattern ─────────────────────────────────────
+        // GetByText() for lookup results matches signed-in user names in the D365 header.
+        // Always target the lookup result element by data-id scoped to the results panel:
+        //   page.Locator("[data-id='deit_field.fieldControl-LookupResultsDropdown_deit_field_selected_tag_text']").First
+        // Or use CSS ends-with on the id to target the first result row:
+        //   page.Locator("[id$='deit_field.fieldControl-LookupResultsDropdown_deit_field_N_selected_tag_text_0']")
+
+
         // ── Scroll helpers ────────────────────────────────────────────────────
 
         /// <summary>

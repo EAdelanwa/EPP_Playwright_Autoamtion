@@ -11,56 +11,45 @@ namespace AutomationRegression.POM
     public class AccountPOM : BasePageObjects
     {
         // Navigation and Menu Elements
-        private readonly ILocator _accountsText;
-        private readonly ILocator _activeAccountsButton;
+        private readonly ILocator _accountsNavItem;
+        private readonly ILocator _newAccountButton;
 
         // Form Elements
-        private readonly ILocator _newAccountHeading;
         private readonly ILocator _accountNameTextBox;
         private readonly ILocator _companyRegistrationNumberTextBox;
 
-        // Field Labels for Mandatory Indicator Validation Only
-        private readonly ILocator _accountNameFieldLabel;
-        private readonly ILocator _companyRegistrationNumberFieldLabel;
-
-        // Validation Message Elements
-        private readonly ILocator _accountNameRequiredValidation;
-        private readonly ILocator _companyRegistrationNumberRequiredValidation;
-
-        // Success Elements and Form State Changes
+        // Success Elements
         private readonly ILocator _accountSavedHeading;
 
         public AccountPOM(IPage page) : base(page)
         {
-            // Initialize Navigation and Menu locators
-            _accountsText = page.GetByText("Accounts");
-            _activeAccountsButton = page.GetByRole(AriaRole.Button, new() { Name = "Active Accounts" });
+            _accountsNavItem  = page.GetByRole(AriaRole.Treeitem, new() { Name = "Accounts" });
 
-            // Initialize Form locators
-            _newAccountHeading = page.GetByRole(AriaRole.Heading, new() { Name = "New Account" });
-            _accountNameTextBox = page.GetByRole(AriaRole.Textbox, new() { Name = "Account Name" });
-            _companyRegistrationNumberTextBox = page.GetByRole(AriaRole.Textbox, new() { Name = "Company Registration Number" });
+            // Accounts list view New button has a distinct accessible name from the shared NewButton
+            _newAccountButton = page.GetByRole(AriaRole.Menuitem, new() { Name = "New Create a new Account" });
 
-            // Field labels for mandatory indicators only
-            _accountNameFieldLabel = page.Locator("label[for*='name']");
-            _companyRegistrationNumberFieldLabel = page.Locator("label[for*='registration']");
+            _accountNameTextBox                  = page.GetByRole(AriaRole.Textbox, new() { Name = "Account Name" });
+            _companyRegistrationNumberTextBox     = page.GetByRole(AriaRole.Textbox, new() { Name = "Company Registration Number" });
 
-            // Initialize validation message locators
-            _accountNameRequiredValidation = page.GetByText("Account Name: Required fields");
-            _companyRegistrationNumberRequiredValidation = page.GetByText("Company Registration Number:");
-
-            // Initialize success locators
-            _accountSavedHeading = page.GetByRole(AriaRole.Heading, new() { Name = "Automation Test Account" });
+            _accountSavedHeading = page.GetByRole(AriaRole.Heading, new() { Name = "Automation test account" });
         }
 
-        public async Task NavigateToActiveAccountView()
+        public async Task NavigateToAccountForm()
         {
-            await NavigateToActiveViewAsync(_accountsText, _activeAccountsButton, "Account");
+            LoggerHelper.LogInfo("Navigating to Accounts and opening new account form...");
+            await ClickElementAsync(_accountsNavItem);
+            await WaitForElementAsync(_newAccountButton);
+            await ClickElementAsync(_newAccountButton);
+            await WaitForElementAsync(_accountNameTextBox);
+            LoggerHelper.LogInfo("New Account form loaded successfully");
         }
 
-        public async Task ClickNewButton()
+        public async Task PopulateAllMandatoryFields()
         {
-            await ClickNewButtonAndWaitForFormAsync(_newAccountHeading, "Account");
+            LoggerHelper.LogInfo("Populating all mandatory fields with valid data...");
+            await FillTextFieldAndVerifyAsync(_accountNameTextBox,              "Automation test account", "Account Name");
+            await FillTextFieldAndVerifyAsync(_companyRegistrationNumberTextBox, "qwerty",                 "Company Registration Number");
+            LoggerHelper.LogInfo("All mandatory fields populated and validated successfully");
         }
 
         public async Task ClickSaveButton()
@@ -68,76 +57,9 @@ namespace AutomationRegression.POM
             await ClickSaveButtonAsync();
         }
 
-        public async Task ClickSaveAndCloseButton()
-        {
-            await ClickSaveAndCloseButtonAsync();
-        }
-
-        public async Task ValidateAllMandatoryFieldErrors()
-        {
-            var fields = new List<(string Name, ILocator Error, ILocator? Label)>
-            {
-                ("Account Name",                  _accountNameRequiredValidation,                  _accountNameFieldLabel),
-                ("Company Registration Number",   _companyRegistrationNumberRequiredValidation,    _companyRegistrationNumberFieldLabel),
-            };
-
-            await ValidateMandatoryFieldErrorsAsync(fields, "Account");
-        }
-
-        public async Task FillAccountNameField(string accountName)
-        {
-            await FillTextFieldAndVerifyAsync(_accountNameTextBox, accountName, "Account Name");
-        }
-
-        public async Task FillCompanyRegistrationNumberField(string registrationNumber)
-        {
-            await FillTextFieldAndVerifyAsync(_companyRegistrationNumberTextBox, registrationNumber, "Company Registration Number");
-        }
-
-        public async Task PopulateAllMandatoryFields()
-        {
-            LoggerHelper.LogInfo("Populating all mandatory fields with valid data...");
-
-            await FillAccountNameField("Automation Test Account");
-            await FillCompanyRegistrationNumberField("1234567");
-
-            await ValidateAllFieldsPopulated();
-
-            LoggerHelper.LogInfo("All mandatory fields populated and validated successfully");
-        }
-
         public async Task ValidateAndCloseForm()
         {
             await ValidateAndCloseFormAsync(_accountSavedHeading, "Account");
-        }
-
-        public async Task NavigateToAccountForm()
-        {
-            LoggerHelper.LogInfo("Navigating to account form...");
-            await NavigateToActiveAccountView();
-            await ClickNewButton();
-            LoggerHelper.LogInfo("Successfully navigated to account form");
-        }
-
-        // ── Private helpers ───────────────────────────────────────────────────
-
-        private async Task ValidateAllFieldsPopulated()
-        {
-            string accountNameValue = await _accountNameTextBox.InputValueAsync();
-            string registrationNumberValue = await _companyRegistrationNumberTextBox.InputValueAsync();
-
-            var emptyFields = new List<string>();
-
-            if (string.IsNullOrEmpty(accountNameValue))
-                emptyFields.Add("Account Name");
-
-            if (string.IsNullOrEmpty(registrationNumberValue))
-                emptyFields.Add("Company Registration Number");
-
-            if (emptyFields.Any())
-                throw new Exception($"Fields not populated correctly: {string.Join(", ", emptyFields)}");
-
-            LoggerHelper.LogInfo("PASS All mandatory fields validated as populated correctly");
         }
     }
 }

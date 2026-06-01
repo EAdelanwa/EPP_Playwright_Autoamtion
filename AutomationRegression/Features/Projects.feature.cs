@@ -94,14 +94,14 @@ namespace AutomationRegression.Features
         }
         
         [NUnit.Framework.TestAttribute()]
-        [NUnit.Framework.DescriptionAttribute("Navigate to the project record")]
-        [NUnit.Framework.CategoryAttribute("NavigateProject-ExistingRecord")]
-        public async System.Threading.Tasks.Task NavigateToTheProjectRecord()
+        [NUnit.Framework.DescriptionAttribute("Validate required fields on the LCP project record")]
+        [NUnit.Framework.CategoryAttribute("ValidateProject-LCPFields")]
+        public async System.Threading.Tasks.Task ValidateRequiredFieldsOnTheLCPProjectRecord()
         {
             string[] tagsOfScenario = new string[] {
-                    "NavigateProject-ExistingRecord"};
+                    "ValidateProject-LCPFields"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
-            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Navigate to the project record", null, tagsOfScenario, argumentsOfScenario, featureTags);
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Validate required fields on the LCP project record", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 8
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -116,19 +116,45 @@ this.ScenarioInitialize(scenarioInfo);
 await this.FeatureBackgroundAsync();
 #line hidden
 #line 9
-    await testRunner.GivenAsync("I navigate to the active Projects view", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync("I navigate to the LCP project record", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 10
-    await testRunner.WhenAsync("I search for and open the existing project record", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+    await testRunner.ThenAsync("The LCP project required fields should be present", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
-#line 11
-    await testRunner.AndAsync("I populate the required fields on the project record", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
-#line 12
-    await testRunner.AndAsync("I select the save button on the project form", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
-#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [NUnit.Framework.TestAttribute()]
+        [NUnit.Framework.DescriptionAttribute("Add a financial approval record to the LCP project")]
+        [NUnit.Framework.CategoryAttribute("AddFinancialApproval-LCPProject")]
+        public async System.Threading.Tasks.Task AddAFinancialApprovalRecordToTheLCPProject()
+        {
+            string[] tagsOfScenario = new string[] {
+                    "AddFinancialApproval-LCPProject"};
+            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Add a financial approval record to the LCP project", null, tagsOfScenario, argumentsOfScenario, featureTags);
 #line 13
-    await testRunner.ThenAsync("The project should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 3
+await this.FeatureBackgroundAsync();
+#line hidden
+#line 14
+    await testRunner.GivenAsync("I navigate to the LCP project record", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 15
+    await testRunner.WhenAsync("I add a financial approval record", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 16
+    await testRunner.ThenAsync("The financial approval should be saved successfully", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
